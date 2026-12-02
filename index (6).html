@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="fil"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Number Theory Quiz – Finite Math 2</title>
+<style>
+:root{--bg:#f6f5f1;--cd:#fff;--tx:#1d1d1b;--mu:#6b6a64;--bd:#d9d7cf;--ac:#2f5fd0;--ok:#1b7f45;--okb:#e1f4e8;--no:#b9382b;--nob:#fbe6e3;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#16171a;--cd:#202226;--tx:#ececea;--mu:#9a9a94;--bd:#363840;--ac:#7ea2ff;--ok:#5fd28e;--okb:#16301f;--no:#ff8d80;--nob:#3a1d1a;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#16171a;--cd:#202226;--tx:#ececea;--mu:#9a9a94;--bd:#363840;--ac:#7ea2ff;--ok:#5fd28e;--okb:#16301f;--no:#ff8d80;--nob:#3a1d1a;color-scheme:dark}
+*{box-sizing:border-box}html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif}
+main{max-width:640px;margin:0 auto;padding:20px 16px 48px}
+h1{font-size:1.45rem;margin:.2em 0}p.s{color:var(--mu);margin:0 0 18px}
+.card{background:var(--cd);border:1px solid var(--bd);border-radius:14px;padding:18px}
+button{font:inherit;color:inherit;cursor:pointer}
+.menu button{display:flex;justify-content:space-between;gap:12px;width:100%;margin:0 0 10px;padding:14px 16px;background:var(--cd);border:1px solid var(--bd);border-radius:12px;text-align:left}
+.menu button:hover{border-color:var(--ac)}.menu b{color:var(--ac)}
+.bar{height:6px;background:var(--bd);border-radius:6px;overflow:hidden;margin:6px 0 14px}.bar i{display:block;height:100%;background:var(--ac);transition:width .3s}
+.meta{display:flex;justify-content:space-between;gap:8px;font-size:.85rem;color:var(--mu)}
+.q{font-size:1.1rem;font-weight:600;margin:6px 0 16px}
+.o{display:block;width:100%;text-align:left;margin:0 0 10px;padding:12px 14px;background:var(--cd);border:1.5px solid var(--bd);border-radius:10px}
+.o:not(:disabled):hover{border-color:var(--ac)}.o:disabled{cursor:default}
+.o.ok{background:var(--okb);border-color:var(--ok)}.o.no{background:var(--nob);border-color:var(--no)}
+.fb{margin-top:6px;padding:12px 14px;border-radius:10px;font-size:.95rem}.fb.ok{background:var(--okb);color:var(--ok)}.fb.no{background:var(--nob);color:var(--no)}.fb span{color:var(--tx);display:block;margin-top:4px}
+.nx,.pri{margin-top:14px;padding:12px 20px;border:0;border-radius:10px;background:var(--ac);color:#fff;font-weight:600}
+.sec{background:none;border:1px solid var(--bd);color:var(--tx);margin-left:8px}
+.skip{margin-top:6px;padding:10px 16px;background:none;border:1px dashed var(--bd);border-radius:10px;color:var(--mu)}
+.skip:hover{border-color:var(--ac);color:var(--tx)}
+.big{font-size:2.6rem;font-weight:700;margin:4px 0}
+.row{display:flex;justify-content:space-between;padding:6px 0;border-bottom:1px solid var(--bd);font-size:.95rem}
+details.tip{background:var(--cd);border:1px solid var(--bd);border-radius:12px;padding:12px 16px;margin:0 0 16px;font-size:.95rem}
+details.tip summary{cursor:pointer;font-weight:600}
+details.tip ul{margin:8px 0 0;padding-left:20px}details.tip li{margin:4px 0}
+.btns{display:flex;flex-wrap:wrap;gap:8px}.btns button{margin-top:14px}.btns .sec{margin-left:0}
+</style></head><body><main id="app"></main>
+<script>
+const TOP={D:"Divisibility & Proofs",P:"Primes, FTA & Tau Function",G:"GCD & LCM",W:"Problem Solving: GCD o LCM?",L:"Linear Diophantine Equations",C:"Congruence Modulo"};
+const RAW=`D|Which is the formal definition of a ∣ b (a ≠ 0)?|b = a·k for some integer k|a = b·k for some integer k|a + b = k for some integer k|b = a + k for some integer k|a divides b exactly when b is a multiple of a: b = a·k.
+D|Why is 5 ∤ 12?|12 = 5·2 + 2 leaves a remainder, so no integer k gives 12 = 5k|12 is an even number|5 is a prime number|12 ÷ 5 is less than 3|Division leaves remainder 2 (r ≠ 0), so 5 does not divide 12.
+D|Which statement is true?|4 ∣ 8|8 ∣ 4|5 ∣ 12|12 ∣ 6|8 = 4·2, so 4 ∣ 8. But 4 is not a multiple of 8.
+D|“If b ∣ a, then a ∣ b.” True or false?|False: 3 ∣ 6 but 6 ∤ 3|True: divisibility is symmetric|True only for even numbers|False only when a = 0|Divisibility is not symmetric: 3 ∣ 6 but 6 ∤ 3.
+D|If a ∣ b and a ∣ c, which MUST be true (Linear Combination Property)?|a ∣ (7b − 4c)|a + b = c|b ∣ a|a ∣ (b + c + 1)|7b − 4c = a(7k₁ − 4k₂), a multiple of a.
+D|A student says: “Since 6 ∣ (8 + 10), then 6 ∣ 8 and 6 ∣ 10.” Evaluate.|False: the converse of the Sum Property is not true|True by the Sum Property|True for even numbers only|False because 8 + 10 is odd|6 ∣ 18 but 6 ∤ 8 and 6 ∤ 10. Converses of these properties fail.
+D|What is the first step of a direct-argument divisibility proof?|Translate each given into an equation like b = a·k₁|Factor out the divisor|Write ∎ to conclude|Substitute numbers for the variables|Step 1 applies the definition to the givens; factoring and concluding come later.
+D|Why is factoring out a crucial when proving a ∣ (b + c)?|It writes b + c as a times an integer, matching the definition|It turns multiplication into division|It makes the variables zero|It proves the converse|b + c = a(k₁ + k₂), and k₁ + k₂ is an integer.
+D|Proof: “b = ak, so bc = (ak)c = a(kc), and kc is an integer.” Which property is validated?|Multiplication Property (a ∣ bc)|Sum Property|Transitive Property|Division Algorithm|If a ∣ b then a divides any multiple of b.
+D|If 7 ∣ n, which must also be true?|7 ∣ 10n|7 ∣ (n + 3)|7 ∣ (n − 1)|n ∣ 7|n = 7k, so 10n = 7(10k). Try n = 7 on the others: they fail.
+D|Given a ∣ b and b ∣ c, what follows?|a ∣ c|c ∣ a|b = c|b ∣ (a + c)|Transitive: b = ak and c = bm = a(km).
+D|Which is a counterexample to the converse of the Sum Property?|3 ∣ (1 + 2) but 3 ∤ 1|2 ∣ (4 + 6) and 2 ∣ 4|5 ∣ (10 + 15) and 5 ∣ 10|7 ∣ (7 + 14) and 7 ∣ 7|We need a ∣ (b + c) while a divides neither b nor c.
+D|If a ∣ b and b ∣ a for positive integers, then…|a = b|a = 2b|a < b|a ≠ b|Each is ≤ the other, so a = b.
+P|Which is a prime number?|23|21|27|1|23 has only the divisors 1 and 23. 21 = 3·7 and 27 = 3³.
+P|Why is 1 neither prime nor composite?|It has only one positive divisor|It is odd|It cannot be multiplied|FTA excludes odd numbers|Primes need exactly two positive divisors, composites more than two.
+P|How many positive divisors does 9 have, and why is it composite?|3 (1, 3, 9); more than two divisors|2; it is odd|2 (1 and 9); it is a square|1; it is odd|Odd does not mean prime. 3 × 3 = 9.
+P|“All odd numbers greater than 1 are prime.” Evaluate.|False: 9, 15, 21, 25, 27 are odd composites|True: odd numbers can’t be divided by 2|True: only even numbers are composite|False: 2 is an odd prime|Many odd numbers are composite; 2 is the only even prime.
+P|The Sieve of Eratosthenes finds primes by…|striking out multiples of numbers in order|adding consecutive primes|listing perfect squares|dividing each number by 2|Multiples of 2, 3, 5… are eliminated, leaving the primes.
+P|The Fundamental Theorem of Arithmetic says every integer n > 1 is…|prime or a unique product of primes (order ignored)|a sum of two primes|always a product of exactly two primes|divisible by 2 or 3|Unique prime factorization, regardless of order.
+P|What is the prime factorization of 84?|2²·3·7|2³·3·7|2·3·4|4·21|84 = 4·21 = 2²·3·7 (4 and 21 are not prime).
+P|Tree A: 210 = 10×21. Tree B: 210 = 6×35. What does FTA guarantee?|Both end in the same primes 2·3·5·7|Tree A has more prime factors|Tree B is invalid because 6 is even|They give different factorizations|The prime factorization is unique.
+P|Which is the prime factorization of 120, and what is τ(120)?|2³·3·5; τ = 16|2²·3·5; τ = 12|2³·3·5; τ = 12|2·3·4·5; τ = 16|τ = (3+1)(1+1)(1+1) = 16.
+P|Prime factorization of 6930 and τ(6930)?|2·3²·5·7·11; τ = 48|2·3·5²·7·11; τ = 36|2²·3·5·7·11; τ = 48|2·3²·5·7·11; τ = 32|τ = 2·3·2·2·2 = 48.
+P|If n = 72 = 2³·3², how many divisors does n have?|12|10|6|9|τ = (3+1)(2+1) = 12.
+P|1728 = 2⁶·3³. What is τ(1728)?|28|21|18|24|(6+1)(3+1) = 28.
+P|3600 = 2⁴·3²·5². What is τ(3600)?|45|36|27|30|(4+1)(2+1)(2+1) = 45.
+P|27720 = 2³·3²·5·7·11. How many divisors are perfect squares?|4|2|8|6|Exponents must be even: 2 (0 or 2) · 2 (0 or 2) · 1 · 1 · 1 = 4.
+P|83160 = 2³·3³·5·7·11. How many odd divisors does it have?|32|96|128|64|Drop the 2: (3+1)(1+1)(1+1)(1+1) = 32. (Total 128, so 96 are even.)
+P|120 relief items are packed into equal boxes with none left. Which number of boxes is impossible?|14|8|10|12|Only divisors of 120 work, and 14 ∤ 120.
+P|13860 = 2²·3²·5·7·11 has 72 divisors. How many are at least 10?|64|72|62|56|Divisors below 10: 1, 2, 3, 4, 5, 6, 7, 9 (8 ∤ 13860). So 72 − 8 = 64.
+G|What is lcm(6, 8)?|24|48|12|2|Multiples of 6: 6, 12, 18, 24… of 8: 8, 16, 24… smallest shared is 24.
+G|Find gcd(24, 36) and lcm(24, 36).|12 and 72|6 and 144|12 and 36|72 and 12|24 = 2³·3, 36 = 2²·3²: gcd = 2²·3 = 12, lcm = 2³·3² = 72.
+G|Find gcd and lcm of 84 and 126 by prime factorization.|42 and 252|21 and 504|42 and 504|6 and 252|84 = 2²·3·7, 126 = 2·3²·7: gcd = 2·3·7, lcm = 2²·3²·7.
+G|Find gcd and lcm of 225 and 300.|75 and 900|25 and 900|75 and 450|150 and 1800|225 = 3²·5², 300 = 2²·3·5²: gcd = 3·5² = 75, lcm = 2²·3²·5² = 900.
+G|Find gcd and lcm of 48, 72, 120.|24 and 720|12 and 720|24 and 360|8 and 1440|48 = 2⁴·3, 72 = 2³·3², 120 = 2³·3·5: gcd = 2³·3, lcm = 2⁴·3²·5.
+G|Find gcd and lcm of 60, 84, 126.|6 and 1260|12 and 1260|6 and 630|3 and 2520|60 = 2²·3·5, 84 = 2²·3·7, 126 = 2·3²·7: gcd = 2·3, lcm = 2²·3²·5·7.
+G|Find gcd and lcm of 24, 36, 60.|12 and 360|6 and 360|12 and 180|24 and 720|24 = 2³·3, 36 = 2²·3², 60 = 2²·3·5: gcd = 2²·3, lcm = 2³·3²·5.
+G|Using the Euclidean algorithm, gcd(84, 30) = ?|6|2|12|3|84 = 2·30 + 24; 30 = 1·24 + 6; 24 = 4·6 + 0. The last nonzero remainder is 6.
+G|Given gcd(84, 30) = 6, find lcm(84, 30).|420|2520|84|14|lcm = (84·30)/6 = 420.
+G|Find gcd(120, 45) and lcm(120, 45).|15 and 360|5 and 1080|15 and 720|45 and 120|120 = 2·45 + 30; 45 = 1·30 + 15; 30 = 2·15. lcm = 5400/15 = 360.
+G|Find gcd(204, 85) by the Euclidean algorithm.|17|34|85|5|204 = 2·85 + 34; 85 = 2·34 + 17; 34 = 2·17 + 0.
+G|The GCD of two positive integers is 12, their LCM is 180, and one is 36. The other is…|60|30|72|15|Other = (12·180)/36 = 60.
+G|Two positive integers have product 10,800 and LCM 180. Their GCD is…|60|30|90|20|gcd = product ÷ lcm = 10800/180 = 60.
+G|Two positive integers have product 25,200 and GCD 15. Their LCM is…|1680|378,000|840|3360|lcm = 25200/15 = 1680.
+G|GCD is 18, LCM is 540, and one integer is 90. The other is…|108|54|180|90|Other = (18·540)/90 = 108.
+G|A student says: “If gcd = 8 and lcm = 120, the product of the two numbers is 960.” Is this correct?|Yes, since ab = gcd·lcm = 8·120 = 960|No, the product is 120|No, the product is 15|Yes, since the product is gcd + lcm|The relation is a·b = gcd(a, b)·lcm(a, b).
+G|Machines cycle every 18, 24 and 30 minutes and start together. When do they next coincide?|360 minutes|180 minutes|720 minutes|120 minutes|lcm(18, 24, 30) = 2³·3²·5 = 360.
+G|When building gcd and lcm from prime factorizations, which powers are used?|gcd: smaller power of shared primes; lcm: larger power of every prime|gcd: larger power; lcm: smaller power|Both use the larger power|Both use the smaller power|A common divisor can’t use a bigger power than either number has; a common multiple needs at least the larger.
+G|What is gcd(8, 9) and why?|1, because they share no prime|72, because 8·9 = 72|8, because 8 < 9|9, because 9 is larger|8 = 2³ and 9 = 3² share no prime factor, so they are coprime.
+G|In the Euclidean algorithm, the GCD is…|the last nonzero remainder|the first remainder|the quotient of the last division|the product of all remainders|Keep dividing the previous divisor by the remainder until it is 0.
+L|When does ax + by = c have integer solutions?|When gcd(a, b) ∣ c|When a ∣ c and b ∣ c|When c is even|When gcd(a, b) = 1 only|Existence condition: solutions exist ⇔ gcd(a, b) divides c.
+L|Which equation has integer solutions?|12x + 18y = 30|8x + 12y = 14|9x + 15y = 10|6x + 10y = 15|gcds are 6, 4, 3, 2. Only 6 ∣ 30.
+L|Which equation has NO integer solution?|8x + 12y = 14|14x + 21y = 35|15x + 25y = 10|9x + 15y = 12|gcd(8, 12) = 4, and 4 ∤ 14. The others: 7 ∣ 35, 5 ∣ 10, 3 ∣ 12.
+L|For 6x + 10y = 14 and 6x + 10y = 15, gcd(6, 10) = 2. Conclusion?|Solutions exist only for 14|Solutions exist only for 15|Both have solutions|Neither has solutions|2 ∣ 14 but 2 ∤ 15.
+L|From the Euclidean algorithm on 20 and 35, which combination is correct?|5 = 2(20) − 1(35)|5 = 1(20) − 2(35)|5 = 35 − 2(20)|5 = 3(20) − 1(35)|2(20) − 35 = 40 − 35 = 5.
+L|For 20x + 35y = 15, one particular solution is (6, −3). The general solution is…|x = 6 + 7t, y = −3 − 4t|x = 6 + 4t, y = −3 − 7t|x = 6 − 7t, y = −3 − 4t|x = 6 + 35t, y = −3 + 20t|x = x₀ + (b/d)t, y = y₀ − (a/d)t with d = 5: b/d = 7, a/d = 4.
+L|For 18x + 30y = 42, gcd = 6 and 6 = 2(18) − 1(30). Which is the general solution?|x = 14 + 5t, y = −7 − 3t|x = 14 + 3t, y = −7 − 5t|x = 2 + 5t, y = −1 − 3t|x = 7 + 5t, y = −3 − 3t|Multiply by 42/6 = 7 to get (14, −7); step is (30/6, 18/6) = (5, 3).
+L|Why multiply the gcd combination by c ÷ gcd (not c)?|Because it scales gcd up to exactly c|Because c is always larger|To make x and y positive|To remove the remainder|gcd·(c/gcd) = c, so the scaled pair solves ax + by = c.
+L|3x + 5y = 30 with x, y nonnegative integers has how many solutions?|3|2|4|6|y must be a multiple of 3: (10, 0), (5, 3), (0, 6).
+L|A club buys snacks at ₱3 and juice at ₱8, spending exactly ₱30. Which plan works?|2 snacks, 3 juice|4 snacks, 2 juice|5 snacks, 2 juice|3 snacks, 3 juice|3(2) + 8(3) = 6 + 24 = 30. gcd(3, 8) = 1 ∣ 30.
+L|Rides cost ₱4 and ₱6. Can a group spend exactly ₱25?|No, since gcd(4, 6) = 2 ∤ 25|Yes, since 25 > 6|Yes, since gcd(4, 6) = 1|No, since 25 is prime|Every total would be even.
+L|Sandwiches ₱25, juice ₱15, total ₱150, at least one of each. How many combinations?|1|2|3|0|5x + 3y = 30 gives (0, 10), (3, 5), (6, 0). Only (3, 5) has at least one of each.
+L|Rides cost ₱18 and ₱30, total ₱210, nonnegative counts. How many combinations?|3|2|4|1|3x + 5y = 35 gives (10, 1), (5, 4), (0, 7).
+L|60 markers and 36 crayons are packed into identical kits with nothing left. How many kits (max) and what is in each?|12 kits: 5 markers and 3 crayons|6 kits: 10 markers and 6 crayons|12 kits: 3 markers and 5 crayons|36 kits: 1 marker and 1 crayon|gcd(60, 36) = 12 kits; 60/12 = 5 markers, 36/12 = 3 crayons.
+C|Which defines a ≡ b (mod m)?|m ∣ (a − b)|m ∣ (a + b)|a ∣ (m − b)|a = b·m|a ≡ b (mod m) ⇔ m divides a − b.
+C|What are 23 mod 4 and 145 mod 11?|3 and 2|3 and 1|5 and 2|2 and 13|23 = 4·5 + 3 and 145 = 11·13 + 2.
+C|Which remainders are possible when dividing by 5?|0, 1, 2, 3, 4|1, 2, 3, 4, 5|0 to 5|Only 1 to 4|0 ≤ r < m, so there are 5 residue classes mod 5.
+C|The clock shows 4:00. What time is it 15 hours later on a 12-hour clock?|7:00|19:00|3:00|1:00|4 + 15 = 19 and 19 mod 12 = 7.
+C|It is 8:00 and 7 hours pass on a 12-hour clock. What time is it?|3:00|15:00|1:00|5:00|15 ≡ 3 (mod 12).
+C|Today is Tuesday (2). What day is it 10 days later (Sun = 0)?|Friday|Thursday|Saturday|Monday|2 + 10 = 12 ≡ 5 (mod 7), and 5 is Friday.
+C|A meeting is every 30 days, first on April 12. Using mod 30, 42 ≡ ?|12, so the 12th of the next month|0, so the last day|42, so the 42nd day|30, so April 30|42 mod 30 = 12, which returns to the 12th day of the cycle.
+C|“If a ≡ b (mod m), then b ≡ a (mod m)” is which property?|Symmetric|Reflexive|Transitive|Additive|Swapping a and b keeps the congruence.
+C|Which pair is congruent modulo 7?|3 and 24|5 and 15|2 and 10|8 and 20|24 − 3 = 21 = 7·3.
+C|Find the remainder when 2370 + 489 is divided by 11.|10|5|0|9|2370 ≡ 5 and 489 ≡ 5 (mod 11), so the sum ≡ 10.
+C|Find the remainder when 487·23 − 152 is divided by 9.|6|3|0|8|487 ≡ 1, 23 ≡ 5, 152 ≡ 8, so 1·5 − 8 = −3 ≡ 6 (mod 9).
+C|If a ≡ b and c ≡ d (mod m), which is true?|ac ≡ bd (mod m)|a + c ≡ b − d (mod m)|ac ≡ b + d (mod m)|a/c ≡ b/d (mod m)|Congruence respects addition, subtraction and multiplication.
+C|What is −3 mod 7 (with 0 ≤ r < 7)?|4|3|−3|−4|−3 = 7(−1) + 4.
+C|Today is Monday (1). What day is it 100 days from now?|Wednesday|Tuesday|Thursday|Monday|100 ≡ 2 (mod 7), and 1 + 2 = 3 is Wednesday.
+C|How many equivalence classes does mod 5 have?|5|4|10|Infinitely many|Each integer leaves one of 5 remainders, giving 5 classes.
+C|a ≡ b (mod m) is equivalent to…|a = b + m·k for some integer k|a = b·k|a + b = mk|m = a + b|Since m ∣ (a − b), a − b = mk.
+D|In 9 ∣ 54, what is 9 called and what is k?|Divisor; k = 6|Multiple; k = 6|Divisor; k = 9|Multiple; k = 54|54 = 9·6, so 9 is the divisor and k = 6.
+D|If a = 12 and b = 84, which k satisfies b = a·k?|7|6|8|72|84 = 12·7.
+D|Which property says a ∣ b and a ∣ c imply a ∣ (b − c)?|Difference Property|Sum Property|Multiplication Property|Transitive Property|b − c = a(k₁ − k₂).
+D|If 4 ∣ x and 4 ∣ y, which must be divisible by 4?|3x − 5y|x + 2|y − 1|x + y + 1|3x − 5y = 4(3k₁ − 5k₂).
+D|A student says: “Since 4 ∣ (6 + 10), then 4 ∣ 6.” Evaluate.|False: 4 ∣ 16 but 4 ∤ 6 and 4 ∤ 10|True by the Sum Property|True because 16 is even|False because 6 + 10 is odd|The converse of the Sum Property is not true.
+D|Given a ∣ b and a ∣ c, what does 2b + 3c equal?|a(2k₁ + 3k₂)|a(k₁ + k₂)|5a·k₁k₂|a + 2k₁ + 3k₂|Substitute b = ak₁ and c = ak₂, then factor out a.
+D|Why is k₁ + k₂ an integer in the proof of the Sum Property?|Integers are closed under addition|Because a ≠ 0|Because b and c are positive|Because a is prime|The sum of integers is an integer, so a ∣ (b + c).
+D|To prove a ∣ b ⇒ a ∣ 5b, after writing b = ak we get 5b = …|a(5k)|5a + k|(a + 5)k|a·k/5|5b = 5(ak) = a(5k), and 5k is an integer.
+D|Franky’s stocks b and c are both divisible by 8. Which is guaranteed divisible by 8?|b − c|b − c + 1|b ÷ 8|c − 4|Difference Property: 8 ∣ (b − c).
+D|If b = ak and c = bm, then c = …|a(km)|a + km|(ab)m|k + m|c = (ak)m = a(km), so a ∣ c (Transitive).
+D|Which notation means “a does not divide b”?|a ∤ b|a ∣ b|b ∣ a|a ÷ b|The slashed bar means a leaves a remainder when dividing b.
+D|If a ∣ b, is a ∣ (b − 3a)?|Yes: b − 3a = a(k − 3)|No, only when a = 3|No, since 3a is not a multiple of b|Yes, only when k = 3|b − 3a = ak − 3a = a(k − 3).
+P|Which number is composite?|91|89|97|83|91 = 7·13. The others are prime.
+P|How many positive divisors does 49 have?|3|2|7|4|1, 7 and 49.
+P|Which number is NOT prime?|51|53|59|61|51 = 3·17.
+P|Prime factorization of 360?|2³·3²·5|2²·3²·5|2³·3·5²|2·3²·5³|8·9·5 = 360.
+P|Prime factorization of 504?|2³·3²·7|2²·3²·7|2³·3·7²|2⁴·3·7|8·9·7 = 504.
+P|τ(360) with 360 = 2³·3²·5 is…|24|18|12|30|(3+1)(2+1)(1+1) = 24.
+P|If n = 2⁴·5³·7, then τ(n) = ?|40|14|27|34|(4+1)(3+1)(1+1) = 40.
+P|If n = p³q² (distinct primes), τ(n) = ?|12|5|6|9|(3+1)(2+1) = 12.
+P|Which number has exactly 3 positive divisors?|25|15|6|18|25 = 5² has 1, 5, 25. A prime squared has 3 divisors.
+P|What is the smallest positive integer with exactly 6 divisors?|12|8|16|18|12 has 1, 2, 3, 4, 6, 12. Smaller numbers have fewer.
+P|Why does the FTA start at integers greater than 1?|1 is neither prime nor composite|1 is even|1 is negative|1 has too many divisors|1 has no prime factors to build it from.
+P|Prime factorization of 9000?|2³·3²·5³|2²·3²·5³|2³·3³·5²|2³·3·5³|8·9·125 = 9000.
+P|How many divisors does 9000 = 2³·3²·5³ have?|48|36|24|60|(3+1)(2+1)(3+1) = 48.
+P|How many odd divisors does 360 = 2³·3²·5 have?|6|12|24|8|Ignore the 2s: (2+1)(1+1) = 6.
+P|How many divisors of 360 are perfect squares?|4|3|6|2|Even exponents only: 2 (0 or 2) · 2 (0 or 2) · 1 (5⁰) = 4.
+P|A pantry has 90 items to pack in equal boxes with none left. How many box counts are possible?|12|9|10|15|90 = 2·3²·5, so τ = 2·3·2 = 12.
+P|A factor tree for 180 starts with 18 × 10. Which prime set does it end with?|2²·3²·5|2·3²·5|2³·3·5|2²·3·5²|By FTA, 180 = 4·9·5 however you start.
+P|Continuous division of 150 by the smallest primes gives…|2·3·5²|2·3²·5|2²·3·5|5²·6|150 = 2·3·5·5.
+P|In the Sieve of Eratosthenes, which is the first multiple of 3 NOT already struck by 2?|9|6|3|12|6 is struck by 2. 3 itself stays because it is prime.
+G|What is lcm(4, 10)?|20|40|10|2|Multiples of 4: 4, 8, 12, 16, 20; of 10: 10, 20. The least shared is 20.
+G|What is gcd(18, 48)?|6|12|3|9|18 = 2·3², 48 = 2⁴·3, so gcd = 2·3 = 6.
+G|What is lcm(9, 12)?|36|108|18|72|9 = 3², 12 = 2²·3, so lcm = 2²·3² = 36.
+G|Find gcd and lcm of 90 and 150.|30 and 450|15 and 900|30 and 900|60 and 450|90 = 2·3²·5, 150 = 2·3·5²: gcd = 2·3·5, lcm = 2·3²·5².
+G|Find gcd and lcm of 140 and 210.|70 and 420|35 and 840|70 and 840|10 and 420|140 = 2²·5·7, 210 = 2·3·5·7: gcd = 2·5·7, lcm = 2²·3·5·7.
+G|Find gcd and lcm of 72 and 108.|36 and 216|18 and 432|36 and 108|12 and 216|72 = 2³·3², 108 = 2²·3³: gcd = 2²·3², lcm = 2³·3³.
+G|Find gcd and lcm of 30, 45, 75.|15 and 450|5 and 450|15 and 225|30 and 900|30 = 2·3·5, 45 = 3²·5, 75 = 3·5²: gcd = 3·5, lcm = 2·3²·5².
+G|Find gcd and lcm of 16, 24, 40.|8 and 240|4 and 240|8 and 120|16 and 480|16 = 2⁴, 24 = 2³·3, 40 = 2³·5: gcd = 2³, lcm = 2⁴·3·5.
+G|By the Euclidean algorithm, gcd(252, 105) = ?|21|42|7|35|252 = 2·105 + 42; 105 = 2·42 + 21; 42 = 2·21.
+G|Given gcd(252, 105) = 21, lcm(252, 105) = ?|1260|5292|252|630|lcm = (252·105)/21 = 1260.
+G|By the Euclidean algorithm, gcd(391, 221) = ?|17|13|51|23|391 = 1·221 + 170; 221 = 1·170 + 51; 170 = 3·51 + 17; 51 = 3·17.
+G|The GCD of two positive integers is 9, the LCM is 270, and one is 54. The other is…|45|90|30|60|Other = (9·270)/54 = 45.
+G|Two positive integers have product 4,320 and LCM 360. Their GCD is…|12|10|36|15|gcd = 4320/360 = 12.
+G|Two positive integers have product 7,200 and GCD 20. Their LCM is…|360|144,000|180|720|lcm = 7200/20 = 360.
+G|GCD is 6, LCM is 252, and one integer is 42. The other is…|36|42|72|18|Other = (6·252)/42 = 36.
+G|Buses leave a terminal every 12 and 18 minutes and leave together at 6:00. When do they next leave together?|6:36|6:06|6:30|7:12|lcm(12, 18) = 36 minutes.
+G|Ribbons of 84 cm and 126 cm are cut into equal pieces, as long as possible. How long is each piece?|42 cm|21 cm|252 cm|6 cm|gcd(84, 126) = 42.
+G|If gcd(a, b) = 1, then lcm(a, b) = ?|ab|a + b|1|a − b|From ab = gcd·lcm with gcd = 1.
+G|Why does the Euclidean algorithm keep the GCD unchanged?|(a, b) and (b, a mod b) have the same common divisors|a mod b always equals the GCD|b always divides a|the remainders add up to a|A common divisor of a and b divides a − qb, and vice versa.
+G|A student says two integers with GCD 10 and LCM 150 have product 160. Correct?|No: the product is 10·150 = 1500|Yes: 10 + 150|No: the product is 15|Yes: 150 + 10|The relation is a·b = gcd·lcm, not a sum.
+L|Which equation has NO integer solutions?|9x + 12y = 20|9x + 12y = 21|9x + 12y = 30|9x + 12y = 6|gcd(9, 12) = 3 and 3 ∤ 20.
+L|If gcd(a, b) = 4, which value of c guarantees integer solutions?|28|30|18|10|c must be a multiple of 4.
+L|For 3x + 6y = 9, gcd = 3 and 3 ∣ 9. So…|solutions exist, e.g. (1, 1)|no solutions exist|exactly one solution exists|only fractional solutions exist|3(1) + 6(1) = 9.
+L|From the Euclidean algorithm on 17 and 5, which combination equals 1?|1 = −2(17) + 7(5)|1 = 7(17) − 2(5)|1 = −2(17) + 5(5)|1 = 2(17) − 7(5)|−34 + 35 = 1. Back-substitute: 1 = 5 − 2·2 and 2 = 17 − 3·5.
+L|Using 1 = −2(17) + 7(5), a particular solution of 17x + 5y = 3 is…|(−6, 21)|(6, −21)|(−2, 7)|(3, 1)|Multiply by 3: 3 = −6(17) + 21(5).
+L|With (−6, 21) as a particular solution, the general solution of 17x + 5y = 3 is…|x = −6 + 5t, y = 21 − 17t|x = −6 + 17t, y = 21 − 5t|x = −6 − 5t, y = 21 − 17t|x = −6 + 5t, y = 21 + 17t|x = x₀ + (b/d)t, y = y₀ − (a/d)t with d = 1.
+L|For 12x + 18y = 150, 6 = −1(12) + 1(18), so (−25, 25) works. The general solution is…|x = −25 + 3t, y = 25 − 2t|x = −25 + 2t, y = 25 − 3t|x = 25 + 3t, y = −25 − 2t|x = −25 − 3t, y = 25 − 2t|d = 6: b/d = 3 and a/d = 2.
+L|In the general solution of 15x + 25y = 100, how do x and y change per unit t?|x + 5 and y − 3|x + 3 and y − 5|x + 25 and y − 15|x + 15 and y − 25|d = 5, so the steps are b/d = 5 and a/d = 3.
+L|Pens cost ₱6 and notebooks ₱15. How many nonnegative combinations spend exactly ₱60?|3|2|4|5|2x + 5y = 20 gives (10, 0), (5, 2), (0, 4).
+L|Stickers cost ₱7 and ₱5. How many nonnegative combinations spend exactly ₱41?|1|2|0|3|Only 7(3) + 5(4) = 41 works.
+L|Rides cost ₱8 and ₱12. Can a group spend exactly ₱50?|No, since gcd(8, 12) = 4 ∤ 50|Yes, since 50 > 12|Yes, since gcd(8, 12) = 2|No, since 50 is even|Every total is a multiple of 4.
+L|Why must gcd(a, b) divide c for ax + by = c to have a solution?|The gcd divides ax + by for any integers x and y|Because c is always prime|Because x and y must be positive|Because a and b must be equal|ax + by = c forces c to be a multiple of the gcd.
+L|7x + 3y = 20 has the particular solution (2, 2). Which is another solution?|(5, −5)|(3, 1)|(2, −1)|(9, 2)|x + 3t, y − 7t with t = 1: 7(5) + 3(−5) = 20.
+C|Which congruence is true?|38 ≡ 14 (mod 8)|38 ≡ 14 (mod 7)|38 ≡ 14 (mod 5)|38 ≡ 14 (mod 9)|38 − 14 = 24, a multiple of 8 only among these moduli.
+C|What is 157 mod 12?|1|13|5|11|157 = 12·13 + 1.
+C|What is −17 mod 5 (with 0 ≤ r < 5)?|3|2|−2|−3|−17 = 5(−4) + 3.
+C|What is the remainder when 2024 is divided by 9?|8|2|0|4|Digit sum 2 + 0 + 2 + 4 = 8.
+C|It is 9:00 and 20 hours pass on a 12-hour clock. What time is it?|5:00|29:00|8:00|11:00|29 mod 12 = 5.
+C|Today is Friday (5, Sun = 0). What day is it 45 days later?|Monday|Sunday|Friday|Tuesday|45 ≡ 3 (mod 7), and 5 + 3 = 8 ≡ 1, which is Monday.
+C|Classes are every 10 days, starting on a Wednesday (3). What day is the 3rd class (20 days after the first)?|Tuesday|Wednesday|Thursday|Monday|3 + 20 = 23 ≡ 2 (mod 7), which is Tuesday.
+C|a ≡ a (mod m) is true because…|m ∣ 0|a is prime|m ∣ a|a = m|a − a = 0, which every m divides. This is the Reflexive Property.
+C|“If a ≡ b and b ≡ c (mod m), then a ≡ c (mod m).” is the…|Transitive Property|Reflexive Property|Symmetric Property|Distributive Property|Congruence carries through a middle term b.
+C|Find the remainder when 3456 + 789 is divided by 7.|3|5|0|10|3456 ≡ 5 and 789 ≡ 5, so the sum ≡ 10 ≡ 3 (mod 7).
+C|Find the remainder when 125·47 is divided by 6.|1|5|0|4|125 ≡ 5, 47 ≡ 5, and 25 ≡ 1 (mod 6).
+C|Find the remainder when 98·51 − 33 is divided by 10.|5|3|8|0|8·1 − 3 = 5 (mod 10).
+C|Two integers are in the same class mod m exactly when…|their difference is a multiple of m|their sum is a multiple of m|their product equals m|they have the same quotient|a ≡ b (mod m) ⇔ m ∣ (a − b).
+C|Which set lists all residues mod 4?|{0, 1, 2, 3}|{1, 2, 3, 4}|{0, 1, 2, 3, 4}|{0, 2, 4, 6}|Remainders satisfy 0 ≤ r < 4.
+C|Which numbers are all in the same class as 3 (mod 5)?|13, 18, −2|13, 17, 23|8, 14, 19|3, 5, 7|Each differs from 3 by a multiple of 5.
+C|Dividing 100 by 7 gives…|q = 14, r = 2|q = 13, r = 9|q = 15, r = −5|q = 14, r = 1|100 = 7·14 + 2 with 0 ≤ r < 7.
+C|Why is 19 ≡ 9 (mod 5)?|Both leave remainder 4 when divided by 5|Both are odd|Both are prime-adjacent|19 + 9 = 28|19 = 5·3 + 4 and 9 = 5·1 + 4.
+W|Dalawang ribbon, 48 cm at 72 cm, ang puputulin sa magkakaparehong piraso (walang tira). Ano ang pinakamahabang posibleng piraso at anong operation ang gagamitin?|GCD: 24 cm|LCM: 144 cm|GCD: 12 cm|LCM: 24 cm|Hinahati sa pantay-pantay na piraso at pinakamalaki ang hinahanap → GCD. gcd(48, 72) = 24. (Ang 144 ay LCM, di ito ang hinahanap.)
+W|Ang dalawang ilaw ay kumukurap tuwing 12 segundo at 20 segundo, at sabay silang nagsimula. Kailan sila ulit magsasabay?|LCM: 60 segundo|GCD: 4 segundo|LCM: 240 segundo|GCD: 60 segundo|“Magkakasabay ulit” (paulit-ulit na cycle) → LCM. 12 = 2²·3, 20 = 2²·5, lcm = 2²·3·5 = 60. Ang 240 ay product lang (12·20), hindi pinakamaliit.
+W|May 90 tsokolate at 60 candy na ilalagay sa magkakaparehong gift bag, walang matitira, at kailangang pinakamarami ang bag. Ilang bag, at ilan ang laman ng bawat isa?|GCD: 30 bag (3 tsokolate + 2 candy bawat isa)|LCM: 180 bag|GCD: 15 bag (6 tsokolate + 4 candy bawat isa)|GCD: 30 bag (2 tsokolate + 3 candy bawat isa)|Hinahati sa pantay na grupo nang walang tira, pinakamarami → GCD. gcd(90, 60) = 30 bag; 90 ÷ 30 = 3 at 60 ÷ 30 = 2. (15 bag ay posible pero hindi ang pinakamarami.)
+W|Gagawa ng pinakamaliit na parisukat gamit ang mga tiles na 8 cm × 12 cm (hindi pinuputol). Gaano kahaba ang gilid ng parisukat?|LCM: 24 cm|GCD: 4 cm|LCM: 96 cm|LCM: 48 cm|Ang gilid ay dapat multiple ng 8 at ng 12, at pinakamaliit → LCM. lcm(8, 12) = 24. (Ang GCD na 4 ay para sa paghahati, hindi para sa pagbuo.)
+W|Tatlong runner ang umiikot sa track: 4, 6 at 9 minuto bawat lap. Sabay silang nagsimula sa starting line. Kailan sila magkikita ulit doon?|LCM: 36 minuto|GCD: 1 minuto|LCM: 216 minuto|LCM: 18 minuto|Magkikita ulit sa parehong punto → LCM. 4 = 2², 6 = 2·3, 9 = 3², lcm = 2²·3² = 36. (18 ay LCM lang ng 6 at 9, kulang pa para sa 4.)
+W|Ang sahig na 360 cm × 240 cm ay tatakpan ng parisukat na tiles, buo lahat (walang putol), at pinakamalaki ang tile. Gaano kalaki ang gilid ng tile?|GCD: 120 cm|LCM: 720 cm|GCD: 60 cm|GCD: 40 cm|Kailangang magkasya nang eksakto sa dalawang sukat at pinakamalaki → GCD. gcd(360, 240) = 120. (Ang 720 ay LCM, mas malaki pa sa sahig mismo.)`;
+const Q=RAW.split("\n").map(l=>{const a=l.split("|");return{t:a[0],q:a[1],c:a[2],w:a.slice(3,6),e:a[6]}});
+const sh=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+const $=document.getElementById("app");let S;
+function menu(){const n=k=>Q.filter(x=>x.t==k).length;
+$.innerHTML=`<h1>Number Theory Quiz</h1><p class="s">Finite Math 2 · Divisibility, Primes &amp; τ, GCD &amp; LCM, Diophantine, Congruence. I-click ang sagot para makita agad kung tama. Pwede mo ring i-skip ang tanong at balikan mamaya.</p>
+<details class="tip"><summary>Kailan GCD, kailan LCM?</summary><ul>
+<li><b>GCD</b> → <i>hinahati / pinapantay-pantay</i> nang walang tira. Clue words: “pinakamalaki”, “equal groups”, “pinakamaraming bag”, “cut into equal pieces”.</li>
+<li><b>LCM</b> → <i>magkakasabay ulit / pinagsasama</i>. Clue words: “pinakamaliit”, “kailan ulit magsasabay”, “every … minutes”, “smallest number na pareho ang multiple”.</li>
+<li>Mabilis na tanong: ang sagot ba ay <i>mas maliit o kapantay</i> ng mga numero (GCD), o <i>mas malaki o kapantay</i> (LCM)?</li></ul></details>
+<div class="menu"><button data-k="*"><span>Lahat ng topics (halo-halo)</span><b>${Q.length}</b></button>${Object.keys(TOP).map(k=>`<button data-k="${k}"><span>${TOP[k]}</span><b>${n(k)}</b></button>`).join("")}</div>`;
+$.querySelectorAll(".menu button").forEach(b=>b.onclick=()=>start(b.dataset.k))}
+function start(k){const all=sh(Q.filter(x=>k=="*"||x.t==k));S={all,p:all,i:0,s:0,d:false,st:{},sk:[],total:all.length};show()}
+function show(){const x=S.p[S.i];S.d=false;S.o=sh([x.c,...x.w]);
+$.innerHTML=`<div class="meta"><span>${TOP[x.t]}</span><span>${S.i+1} / ${S.p.length} · Score ${S.s}${S.sk.length?" · Skipped "+S.sk.length:""}</span></div><div class="bar"><i style="width:${S.i/S.p.length*100}%"></i></div><div class="card"><div class="q">${x.q}</div><div id="os">${S.o.map((o,i)=>`<button class="o" data-i="${i}">${o}</button>`).join("")}</div><div id="fb"></div><div id="nb"><button class="skip" id="sk">Skip ⤼</button></div></div>`;
+$.querySelectorAll(".o").forEach(b=>b.onclick=()=>pick(b));
+document.getElementById("sk").onclick=skip}
+function skip(){if(S.d)return;S.sk.push(S.p[S.i]);next()}
+function next(){S.i++;S.i>=S.p.length?fin():show()}
+function pick(b){if(S.d)return;S.d=true;const x=S.p[S.i],ok=b.textContent==x.c;
+S.st[x.t]=S.st[x.t]||[0,0];S.st[x.t][1]++;if(ok){S.s++;S.st[x.t][0]++}
+$.querySelectorAll(".o").forEach(o=>{o.disabled=true;if(o.textContent==x.c)o.classList.add("ok");else if(o==b)o.classList.add("no")});
+document.getElementById("fb").innerHTML=`<div class="fb ${ok?"ok":"no"}"><b>${ok?"Tama! ✓":"Mali ✗"}</b><span>${ok?"":"Tamang sagot: "+x.c+". "}${x.e}</span></div>`;
+const last=S.i==S.p.length-1;document.getElementById("nb").innerHTML=`<button class="nx">${last?(S.sk.length?"Tapos na ang round →":"Tingnan ang score"):"Susunod →"}</button>`;
+$.querySelector(".nx").onclick=next}
+function fin(){S.sk.length?interim():end()}
+function interim(){const k=S.sk.length;
+$.innerHTML=`<div class="card"><div class="meta">Tapos na ang unang round</div><div class="big">${S.s} <small style="font-size:1rem;color:var(--mu)">tama sa ngayon</small></div><p class="s">May <b>${k}</b> kang na-skip. Gusto mo bang sagutan na ngayon?</p><div class="btns"><button class="pri" id="rs">Sagutan ang skipped (${k})</button><button class="nx sec" id="fn">Tapusin na</button></div></div>`;
+document.getElementById("rs").onclick=()=>{S.p=sh(S.sk);S.sk=[];S.i=0;show()};
+document.getElementById("fn").onclick=end}
+function end(){const n=S.total,pc=Math.round(S.s/n*100),k=S.sk.length;
+$.innerHTML=`<div class="card"><div class="meta">Tapos na!</div><div class="big">${S.s} / ${n} <small style="font-size:1rem;color:var(--mu)">(${pc}%)</small></div><p class="s">${pc>=90?"Ang galing! Handa ka na.":pc>=75?"Maganda! Konting review pa.":pc>=50?"Pwede na, pero balikan ang mahihinang topics.":"Aral pa nang kaunti, kaya mo ’yan."}</p>${Object.keys(S.st).map(k=>`<div class="row"><span>${TOP[k]}</span><b>${S.st[k][0]} / ${S.st[k][1]}</b></div>`).join("")}${k?`<div class="row"><span>Na-skip (di nasagot)</span><b>${k}</b></div>`:""}<div class="btns"><button class="pri" id="r">Ulit</button><button class="nx sec" id="m">Menu</button></div></div>`;
+document.getElementById("r").onclick=()=>{S.p=sh(S.all);S.i=0;S.s=0;S.st={};S.sk=[];show()};document.getElementById("m").onclick=menu}
+menu();
+</script></body></html>
